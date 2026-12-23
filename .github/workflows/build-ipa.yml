@@ -50,9 +50,12 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
+          rm -f /usr/local/bin/openssl /usr/local/bin/c_rehash
           brew unlink openssl@1.1 || true
-          brew install make dpkg ldid
+          brew install make dpkg ldid || true
           brew link --overwrite openssl@3 || true
+          brew link --overwrite dpkg ldid make || true
+          command -v gmake && command -v dpkg-deb && command -v ldid
           python3 -m pip install --break-system-packages git+https://github.com/asdfzxcvbn/pyzule-rw.git
 
       # Inputs reach the shell through the environment, never pasted into the script, so a link cannot run code.
